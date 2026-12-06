@@ -8,6 +8,7 @@ import {
   LogOut,
   UserRound,
   Download,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useAssignedCourses } from '../hooks/useAssignedCourses';
@@ -258,8 +259,12 @@ const StudentDashboard: React.FC = () => {
             ) : (
               <div className="sd-file-groups">
                 {fileGroups.map(({ course, files }) => (
-                  <article key={course.id} className="sd-file-group">
-                    <h2>{course.title}</h2>
+                  <details key={course.id} className="sd-file-group">
+                    <summary>
+                      <h2>{course.title}</h2>
+                      <span className="sd-file-count">{files.length}</span>
+                      <ChevronDown size={22} className="sd-file-chevron" aria-hidden="true" />
+                    </summary>
                     <ul>
                       {files.map((file) => (
                         <li key={file.id}>
@@ -270,7 +275,7 @@ const StudentDashboard: React.FC = () => {
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </details>
                 ))}
               </div>
             )

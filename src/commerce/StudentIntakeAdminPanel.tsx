@@ -69,14 +69,21 @@ const StudentIntakeAdminPanel: React.FC = () => {
 
   return (
     <div className="intake-admin-list">
-      <input
-        className="intake-admin-search"
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search nickname or email"
-        aria-label="Search nickname or email"
-      />
+      <div className="intake-admin-toolbar">
+        <input
+          className="intake-admin-search"
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search nickname or email"
+          aria-label="Search nickname or email"
+        />
+        <span className="intake-admin-count" aria-live="polite">
+          {search.trim()
+            ? `${visibleRecords.length} of ${records.length} students`
+            : `${records.length} ${records.length === 1 ? 'student' : 'students'}`}
+        </span>
+      </div>
       {error && <p className="commerce-error" role="alert">{error}</p>}
       {records.length === 0 && !error ? (
         <p style={{ color: 'var(--text-secondary)' }}>No student information has been submitted yet.</p>
