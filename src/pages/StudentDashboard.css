@@ -236,59 +236,57 @@
   gap: 1.25rem;
 }
 
-.sd-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.sd-stat {
+.sd-banner {
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
-  border: 1px solid #e4e9f1;
+  display: flex;
+  align-items: center;
   border-radius: 18px;
-  padding: 1.35rem 1.35rem 1.25rem;
-  box-shadow: 0 1px 2px rgba(11, 21, 38, 0.04), 0 10px 28px -10px rgba(11, 21, 38, 0.08);
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid #e4e9f1;
+  box-shadow: 0 1px 2px rgba(11, 21, 38, 0.04), 0 10px 28px -10px rgba(11, 21, 38, 0.08);
+  height: clamp(160px, 20vw, 240px);
+  background: #9fb3c6;
 }
 
-.sd-stat::before {
+.sd-banner img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  filter: saturate(1.15) contrast(1.05) brightness(0.92);
+}
+
+/* Navy wash: strong on the left behind the title, fading out to the right. */
+.sd-banner::after {
   content: '';
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, #2563eb, #7c3aed);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 21, 38, 0.82) 0%, rgba(11, 21, 38, 0.55) 38%, rgba(11, 21, 38, 0.05) 75%),
+    linear-gradient(180deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
+  pointer-events: none;
 }
 
-.sd-stat:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(11, 21, 38, 0.05), 0 20px 40px -12px rgba(11, 21, 38, 0.14);
-}
-
-.sd-stat:hover::before {
-  opacity: 1;
-}
-
-.sd-stat span {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.35rem;
-}
-
-.sd-stat strong {
+.sd-banner-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 clamp(1.25rem, 4vw, 2.75rem);
   font-family: var(--font-heading);
-  font-size: 2.15rem;
-  background: linear-gradient(180deg, #0b1526 30%, #33445f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.8vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sd-banner-title em {
+  font-style: normal;
+  color: #f5c451;
 }
 
 .sd-quick {
@@ -910,7 +908,10 @@
     overflow: visible;
   }
 
-  .sd-stats,
+  .sd-banner {
+    height: 180px;
+  }
+
   .sd-quick,
   .sd-profile-sections,
   .sd-profile-section.is-wide .sd-profile-fields {

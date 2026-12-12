@@ -111,7 +111,6 @@ npx firebase-tools deploy --only hosting
 | ---- | ------ | ----- |
 | `/` | Public | Landing page |
 | `/courses` | Public | Marketing course catalog |
-| `/online-courses` | Public (login to buy) | Stripe-powered video courses |
 | `/online-courses/:id` | Firebase user + entitlement | Multi-provider course player |
 | `/shop` | Public (login to buy) | Merchandise |
 | `/dashboard` | Firebase login | Purchases, owned courses, progress |

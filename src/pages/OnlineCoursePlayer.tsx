@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   Circle,
   Clock,
   Download,
+  FileText,
   Lock,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
@@ -32,6 +33,8 @@ function formatDuration(seconds?: number): string {
   return `${minutes}:${remaining.toString().padStart(2, '0')}`;
 }
 
+const VISIBLE_LESSONS = 5;
+
 const OnlineCoursePlayerPage: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const { t } = useTranslation();
@@ -45,6 +48,7 @@ const OnlineCoursePlayerPage: React.FC = () => {
   const [startAtSeconds, setStartAtSeconds] = useState(0);
   const [progressError, setProgressError] = useState<string | null>(null);
   const lastSavedAt = useRef(0);
+  const lessonListRef = useRef<HTMLUListElement>(null);
 
   const course = onlineVideoCourses.find((c) => c.id === courseId);
 
@@ -85,6 +89,34 @@ const OnlineCoursePlayerPage: React.FC = () => {
     lastSavedAt.current = 0;
   }, [user, courseId, activeLessonId]);
 
+  // Show at most VISIBLE_LESSONS rows; the rest scroll inside the list.
+  useLayoutEffect(() => {
+    const list = lessonListRef.current;
+    if (!list) return;
+    const fit = () => {
+      const last = list.children[VISIBLE_LESSONS - 1] as HTMLElement | undefined;
+      list.style.maxHeight =
+        list.children.length > VISIBLE_LESSONS && last
+          ? `${last.offsetTop + last.offsetHeight}px`
+          : '';
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [lessons, owns, loading]);
+
+  // Keep the active lesson visible inside the scrolling list (without scrolling the page).
+  useEffect(() => {
+    const list = lessonListRef.current;
+    const item = list?.querySelector<HTMLElement>('button.is-active')?.parentElement;
+    if (!list || !item) return;
+    if (item.offsetTop < list.scrollTop) {
+      list.scrollTop = item.offsetTop;
+    } else if (item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = item.offsetTop + item.offsetHeight - list.clientHeight;
+    }
+  }, [activeLessonId, lessons]);
+
   if (loading || owns === null) {
     return (
       <main className="container section commerce-page">
@@ -97,7 +129,7 @@ const OnlineCoursePlayerPage: React.FC = () => {
     return (
       <main className="container section commerce-page">
         <p>{t.commerce.courseNotFound}</p>
-        <Link to="/online-courses" className="button button-secondary">{t.commerce.backToCourses}</Link>
+        <Link to="/dashboard" className="button button-secondary">{t.commerce.backToDashboard}</Link>
       </main>
     );
   }
@@ -109,7 +141,7 @@ const OnlineCoursePlayerPage: React.FC = () => {
           <Lock size={40} />
           <h2>{t.commerce.accessLocked}</h2>
           <p>{t.commerce.accessLockedDesc}</p>
-          <Link to="/online-courses" className="button button-primary">{t.commerce.backToCourses}</Link>
+          <Link to="/shop" className="button button-primary">{t.common.shop}</Link>
         </div>
       </main>
     );
@@ -117,6 +149,23 @@ const OnlineCoursePlayerPage: React.FC = () => {
 
   const active = lessons.find((l) => l.id === activeLessonId) ?? lessons[0];
   const activeIndex = active ? lessons.findIndex((lesson) => lesson.id === active.id) : -1;
+  const downloadFiles = courseDownloadFiles(course);
+  const downloads = downloadFiles.length > 0 && (
+    <div className="commerce-player-files">
+      <h3>{t.dashboard.files}</h3>
+      <ul className="commerce-player-downloads">
+        {downloadFiles.map((file) => (
+          <li key={file.id}>
+            <a href={file.url} target="_blank" rel="noopener noreferrer" title={file.name}>
+              <FileText size={16} />
+              <span>{file.name || t.commerce.downloadMaterial}</span>
+              <Download size={16} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   const percentage = lessons.length
     ? Math.min(100, Math.round((completedLessonIds.length / lessons.length) * 100))
     : 0;
@@ -149,20 +198,11 @@ const OnlineCoursePlayerPage: React.FC = () => {
   return (
     <main className="commerce-player-page">
       <div className="commerce-player-top">
-        <Link to="/online-courses" className="commerce-back">
-          <ArrowLeft size={16} /> {t.commerce.backToCourses}
+        <Link to="/dashboard" className="commerce-back">
+          <ArrowLeft size={16} /> {t.commerce.backToDashboard}
         </Link>
         <div>
           <h1>{course.title}</h1>
-          {courseDownloadFiles(course).length > 0 && (
-            <div className="commerce-player-downloads">
-              {courseDownloadFiles(course).map((file) => (
-                <a key={file.id} className="button button-secondary" href={file.url} target="_blank" rel="noopener noreferrer" title={file.name}>
-                  <Download size={16} /> <span>{file.name || t.commerce.downloadMaterial}</span>
-                </a>
-              ))}
-            </div>
-          )}
           <div className="commerce-course-progress">
             <span>{t.commerce.percentComplete.replace('{percent}', String(percentage))}</span>
             <div><i style={{ width: `${percentage}%` }} /></div>
@@ -194,53 +234,68 @@ const OnlineCoursePlayerPage: React.FC = () => {
                 )}
               />
               <div className="commerce-lesson-detail">
-                <div>
-                  <h2>{active.title}</h2>
-                  <span className="commerce-lesson-duration">
-                    <Clock size={14} /> {formatDuration(active.durationSeconds)}
-                  </span>
+                <div className="commerce-lesson-head">
+                  <div>
+                    <h2>{active.title}</h2>
+                    <span className="commerce-lesson-duration">
+                      <Clock size={14} /> {formatDuration(active.durationSeconds)}
+                    </span>
+                  </div>
+                  <div className="commerce-player-actions">
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      disabled={activeIndex <= 0}
+                      onClick={() => setActiveLessonId(lessons[activeIndex - 1]?.id)}
+                    >
+                      <ChevronLeft size={16} /> {t.commerce.previousLesson}
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      disabled={completedLessonIds.includes(active.id)}
+                      onClick={() => void persistProgress(
+                        active.durationSeconds ?? 0,
+                        active.durationSeconds ?? 0,
+                        true,
+                      )}
+                    >
+                      <CheckCircle size={16} /> {t.commerce.markComplete}
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-primary"
+                      disabled={activeIndex < 0 || activeIndex >= lessons.length - 1}
+                      onClick={() => setActiveLessonId(lessons[activeIndex + 1]?.id)}
+                    >
+                      {t.commerce.nextLesson} <ChevronRight size={16} />
+                    </button>
+                  </div>
                 </div>
                 {active.description && <p>{active.description}</p>}
                 {progressError && <p className="commerce-error" role="alert">{progressError}</p>}
-                <div className="commerce-player-actions">
-                  <button
-                    type="button"
-                    className="button button-secondary"
-                    disabled={activeIndex <= 0}
-                    onClick={() => setActiveLessonId(lessons[activeIndex - 1]?.id)}
-                  >
-                    <ChevronLeft size={16} /> {t.commerce.previousLesson}
-                  </button>
-                  <button
-                    type="button"
-                    className="button button-secondary"
-                    disabled={completedLessonIds.includes(active.id)}
-                    onClick={() => void persistProgress(
-                      active.durationSeconds ?? 0,
-                      active.durationSeconds ?? 0,
-                      true,
-                    )}
-                  >
-                    <CheckCircle size={16} /> {t.commerce.markComplete}
-                  </button>
-                  <button
-                    type="button"
-                    className="button button-primary"
-                    disabled={activeIndex < 0 || activeIndex >= lessons.length - 1}
-                    onClick={() => setActiveLessonId(lessons[activeIndex + 1]?.id)}
-                  >
-                    {t.commerce.nextLesson} <ChevronRight size={16} />
-                  </button>
-                </div>
               </div>
+              {downloads}
             </>
           )}
-          {!active && <div className="commerce-video-unavailable">{t.commerce.noLessonsYet}</div>}
+          {!active && (
+            <>
+              <div className="commerce-video-unavailable">{t.commerce.noLessonsYet}</div>
+              {downloads}
+            </>
+          )}
         </section>
 
         <aside className="commerce-lesson-list">
-          <h3>{t.commerce.lessons}</h3>
-          <ul>
+          <h3>
+            {t.commerce.lessons}
+            {lessons.length > 0 && (
+              <span className="commerce-lesson-count">
+                {activeIndex >= 0 ? `${activeIndex + 1}/${lessons.length}` : lessons.length}
+              </span>
+            )}
+          </h3>
+          <ul ref={lessonListRef}>
             {lessons.map((lesson, i) => (
               <li key={lesson.id}>
                 <button

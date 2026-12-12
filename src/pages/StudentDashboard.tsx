@@ -15,12 +15,10 @@ import { useAssignedCourses } from '../hooks/useAssignedCourses';
 import { useData } from '../hooks/useData';
 import { useTranslation } from '../hooks/useTranslation';
 import { courseDownloadFiles } from '../commerce/course-files';
-import { subscribeUserPurchases } from '../lib/purchases';
 import { fetchStudentIntake, STUDENT_INTAKE_FIELDS, type StudentIntakeKey, type StudentIntakeRecord } from '../lib/student-intake';
 import StudentIntakeDialog from '../components/StudentIntakeDialog';
 import { BookingPage } from '../booking/pages/BookingPage';
 import '../booking/booking-theme.css';
-import type { PurchaseRecord } from '../commerce/types';
 import './StudentDashboard.css';
 
 const PROFILE_SECTIONS: { id: 'personalInfo' | 'educationInfo' | 'workInfo' | 'healthInfo'; wide?: boolean; keys: StudentIntakeKey[] }[] = [
@@ -58,20 +56,11 @@ const StudentDashboard: React.FC = () => {
   const [section, setSection] = useState<DashSection>(
     searchParams.get('section') === 'booking' ? 'booking' : 'overview',
   );
-  const [purchases, setPurchases] = useState<PurchaseRecord[]>([]);
   const [signingOut, setSigningOut] = useState(false);
   const [intake, setIntake] = useState<StudentIntakeRecord | null>(null);
   const [intakeLoading, setIntakeLoading] = useState(true);
   const [editingIntake, setEditingIntake] = useState(false);
   const [intakeVersion, setIntakeVersion] = useState(0);
-
-  useEffect(() => {
-    if (!user) return;
-    const unsubPurchases = subscribeUserPurchases(user.uid, setPurchases);
-    return () => {
-      unsubPurchases();
-    };
-  }, [user]);
 
   useEffect(() => {
     if (!user || section !== 'profile') return;
@@ -123,7 +112,6 @@ const StudentDashboard: React.FC = () => {
     }))
     .filter((group) => group.files.length > 0)
     .sort((a, b) => a.course.title.localeCompare(b.course.title));
-  const paidOrders = purchases.filter((p) => p.status === 'paid');
 
   const navItems: { id: DashSection; icon: typeof LayoutDashboard; label: string }[] = [
     { id: 'overview', icon: LayoutDashboard, label: t.dashboard.overview },
@@ -200,15 +188,11 @@ const StudentDashboard: React.FC = () => {
           )}
           {section === 'overview' && (
             <>
-              <div className="sd-stats">
-                <div className="sd-stat">
-                  <span>{t.dashboard.statCourses}</span>
-                  <strong>{ownedCourses.length}</strong>
-                </div>
-                <div className="sd-stat">
-                  <span>{t.dashboard.statOrders}</span>
-                  <strong>{paidOrders.length}</strong>
-                </div>
+              <div className="sd-banner">
+                <img src="/dashboard_banner.jpg" alt="" />
+                <p className="sd-banner-title">
+                  Road to <em>Cockpit</em>
+                </p>
               </div>
 
               <section className="sd-panel">

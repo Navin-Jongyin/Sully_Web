@@ -161,8 +161,6 @@ export interface Translations {
     orders: string;
     profile: string;
     backToSite: string;
-    statCourses: string;
-    statOrders: string;
     statShop: string;
     browseCoursesHint: string;
     browseShopHint: string;
@@ -186,30 +184,20 @@ export interface Translations {
     shopEyebrow: string;
     shopTitle: string;
     shopDesc: string;
-    onlineCoursesEyebrow: string;
-    onlineCoursesTitle: string;
-    onlineCoursesDesc: string;
     loginToBuy: string;
-    loginToViewAssigned: string;
     goToAccount: string;
     buyNow: string;
     processing: string;
     outOfStock: string;
     noMerchandise: string;
-    noOnlineCourses: string;
     purchaseError: string;
     owned: string;
-    assigned: string;
-    assignedOnly: string;
-    yourCourses: string;
-    otherCourses: string;
     previousLesson: string;
     nextLesson: string;
     markComplete: string;
     percentComplete: string;
     noLessonsYet: string;
     lessons: string;
-    watch: string;
     accountEyebrow: string;
     accountTitle: string;
     accountLoginTitle: string;
@@ -220,7 +208,7 @@ export interface Translations {
     orderHistory: string;
     noOrders: string;
     courseNotFound: string;
-    backToCourses: string;
+    backToDashboard: string;
     downloadMaterial: string;
     accessLocked: string;
     accessLockedDesc: string;
@@ -416,8 +404,6 @@ export const translations: Record<Language, Translations> = {
       orders: 'Orders',
       profile: 'Profile',
       backToSite: 'Main site',
-      statCourses: 'Courses owned',
-      statOrders: 'Paid orders',
       statShop: 'Shop items',
       browseCoursesHint: 'Browse and unlock video lessons',
       browseShopHint: 'Official Sully Academy merch',
@@ -441,30 +427,20 @@ export const translations: Record<Language, Translations> = {
       shopEyebrow: 'Merch',
       shopTitle: 'Shop',
       shopDesc: 'Official Sully Academy merchandise. Sign in to purchase.',
-      onlineCoursesEyebrow: 'Learn online',
-      onlineCoursesTitle: 'Online Courses',
-      onlineCoursesDesc: 'Courses are opened from the admin Assign tab. Sign in to watch the courses assigned to you.',
       loginToBuy: 'Sign in to purchase courses and merchandise.',
-      loginToViewAssigned: 'Sign in to watch the online courses assigned to your account.',
       goToAccount: 'Sign in',
       buyNow: 'Buy now',
       processing: 'Processing…',
       outOfStock: 'Out of stock',
       noMerchandise: 'No merchandise listed yet.',
-      noOnlineCourses: 'No online courses published yet.',
       purchaseError: 'Could not start checkout. Payment service may not be configured yet.',
       owned: 'Owned',
-      assigned: 'Assigned',
-      assignedOnly: 'Assigned by admin',
-      yourCourses: 'Your courses',
-      otherCourses: 'Other courses',
       previousLesson: 'Previous',
       nextLesson: 'Next',
       markComplete: 'Mark complete',
       percentComplete: '{percent}% complete',
       noLessonsYet: 'No lessons have been published yet.',
       lessons: 'lessons',
-      watch: 'Watch',
       accountEyebrow: 'My account',
       accountTitle: 'Account',
       accountLoginTitle: 'Sign in to your account',
@@ -475,7 +451,7 @@ export const translations: Record<Language, Translations> = {
       orderHistory: 'Order history',
       noOrders: 'No orders yet. Purchases will appear here after Stripe checkout is live.',
       courseNotFound: 'Course not found.',
-      backToCourses: 'Back to courses',
+      backToDashboard: 'Back to dashboard',
       downloadMaterial: 'Download',
       accessLocked: 'Course locked',
       accessLockedDesc: 'This course is available after an admin assigns it to your account.',
@@ -669,8 +645,6 @@ export const translations: Record<Language, Translations> = {
       orders: 'คำสั่งซื้อ',
       profile: 'โปรไฟล์',
       backToSite: 'หน้าเว็บหลัก',
-      statCourses: 'คอร์สที่มี',
-      statOrders: 'คำสั่งซื้อที่ชำระแล้ว',
       statShop: 'สินค้าในร้าน',
       browseCoursesHint: 'เลือกและปลดล็อกวิดีโอบทเรียน',
       browseShopHint: 'สินค้าอย่างเป็นทางการของ Sully Academy',
@@ -694,30 +668,20 @@ export const translations: Record<Language, Translations> = {
       shopEyebrow: 'สินค้า',
       shopTitle: 'ร้านค้า',
       shopDesc: 'สินค้าอย่างเป็นทางการของ Sully Academy เข้าสู่ระบบเพื่อสั่งซื้อ',
-      onlineCoursesEyebrow: 'เรียนออนไลน์',
-      onlineCoursesTitle: 'คอร์สออนไลน์',
-      onlineCoursesDesc: 'คอร์สจะเปิดจากแท็บมอบหมายในแอดมิน เข้าสู่ระบบเพื่อดูคอร์สที่ได้รับมอบหมาย',
       loginToBuy: 'เข้าสู่ระบบเพื่อซื้อคอร์สและสินค้า',
-      loginToViewAssigned: 'เข้าสู่ระบบเพื่อดูคอร์สออนไลน์ที่มอบหมายให้บัญชีนี้',
       goToAccount: 'เข้าสู่ระบบ',
       buyNow: 'ซื้อเลย',
       processing: 'กำลังดำเนินการ…',
       outOfStock: 'สินค้าหมด',
       noMerchandise: 'ยังไม่มีสินค้า',
-      noOnlineCourses: 'ยังไม่มีคอร์สออนไลน์',
       purchaseError: 'ไม่สามารถเริ่มชำระเงินได้ อาจยังไม่ได้ตั้งค่าบริการชำระเงิน',
       owned: 'ซื้อแล้ว',
-      assigned: 'ได้รับมอบหมาย',
-      assignedOnly: 'มอบหมายโดยแอดมิน',
-      yourCourses: 'คอร์สของคุณ',
-      otherCourses: 'คอร์สอื่น',
       previousLesson: 'ก่อนหน้า',
       nextLesson: 'ถัดไป',
       markComplete: 'ทำเครื่องหมายว่าเรียนจบ',
       percentComplete: 'เรียนแล้ว {percent}%',
       noLessonsYet: 'ยังไม่มีบทเรียนที่เผยแพร่',
       lessons: 'บทเรียน',
-      watch: 'ดู',
       accountEyebrow: 'บัญชีของฉัน',
       accountTitle: 'บัญชี',
       accountLoginTitle: 'เข้าสู่ระบบบัญชีของคุณ',
@@ -728,7 +692,7 @@ export const translations: Record<Language, Translations> = {
       orderHistory: 'ประวัติคำสั่งซื้อ',
       noOrders: 'ยังไม่มีคำสั่งซื้อ จะแสดงที่นี่เมื่อเชื่อมต่อ Stripe แล้ว',
       courseNotFound: 'ไม่พบคอร์ส',
-      backToCourses: 'กลับไปคอร์ส',
+      backToDashboard: 'กลับไปแดชบอร์ด',
       downloadMaterial: 'ดาวน์โหลด',
       accessLocked: 'คอร์สถูกล็อก',
       accessLockedDesc: 'คอร์สนี้จะเปิดได้เมื่อแอดมินมอบหมายให้บัญชีของคุณ',

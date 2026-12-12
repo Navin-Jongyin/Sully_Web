@@ -1,12 +1,11 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
 import Courses from "./pages/Courses";
 import OnlineTest from "./pages/OnlineTest";
 import OnlineTestSession from "./pages/OnlineTestSession";
 import Shop from "./pages/Shop";
-import OnlineCourseCatalog from "./pages/OnlineCourseCatalog";
 import OnlineCoursePlayer from "./pages/OnlineCoursePlayer";
 import Account from "./pages/Account";
 import Login from "./pages/Login";
@@ -85,6 +84,7 @@ const AppShell: React.FC = () => {
   const isOnlineTestSession = pathname.startsWith('/online-test/session');
   const isLoginPage = pathname === '/login';
   const isDashboard = pathname.startsWith('/dashboard');
+  const isLessonPage = pathname.startsWith('/online-courses/');
   const showSiteChrome = !isAdminRoute && !isOnlineTestSession && !isLoginPage && !isDashboard;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -105,7 +105,7 @@ const AppShell: React.FC = () => {
           </div>
           )}
 
-          {showSiteChrome && (
+          {showSiteChrome && !isLessonPage && (
           <header className="site-header">
             <div className="container nav-shell">
               <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
@@ -167,7 +167,7 @@ const AppShell: React.FC = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/courses" element={<Courses />} />
-              <Route path="/online-courses" element={<OnlineCourseCatalog />} />
+              <Route path="/online-courses" element={<Navigate to="/dashboard" replace />} />
               <Route
                 path="/online-courses/:courseId"
                 element={

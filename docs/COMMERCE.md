@@ -7,7 +7,6 @@ This site scaffolds **merchandise**, **purchasable online video courses**, and *
 | Path | Auth | Purpose |
 |------|------|---------|
 | `/shop` | Optional (required to buy) | Merchandise catalog |
-| `/online-courses` | Optional (required to buy) | Paid video course catalog |
 | `/online-courses/:courseId` | Google login + entitlement | Mux lesson player (gated) |
 | `/account` | Google login | Profile, owned courses, order history |
 
@@ -50,7 +49,7 @@ Marketing ground-school catalog remains at `/courses` (separate from paid Mux co
 
 ```
 User (logged in with Google)
-  → Buy on /shop or /online-courses
+  → Buy on /shop
   → POST payment API create-checkout-session
   → Stripe Checkout
   → Webhook on your server
