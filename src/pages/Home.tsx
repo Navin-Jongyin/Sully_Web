@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Award, ArrowRight, Plane, Users, MessageCircle } from 'lucide-react';
+import { BookOpen, ArrowRight, Plane, Users, MessageCircle } from 'lucide-react';
 import { useData } from '../hooks/useData';
 import { useTranslation } from '../hooks/useTranslation';
 import { FeaturedProducts } from '../ecommerce/components/FeaturedProducts';
@@ -7,7 +7,7 @@ import AptitudePromo from '../components/AptitudePromo';
 
 
 const Home: React.FC = () => {
-  const { news, trackRecord, studentMessages, homeLoading } = useData();
+  const { news, trackRecord, homeLoading } = useData();
   const { t } = useTranslation();
   const publishedNews = news.filter(n => n.status === 'Published').slice(0, 3);
   const [requestedTab, setRequestedTab] = useState('2024');
@@ -49,54 +49,6 @@ const Home: React.FC = () => {
       </section>
 
       <AptitudePromo />
-
-      <section className="container section">
-        <div className="section-head reveal is-visible">
-          <p className="eyebrow">{t.home.studentVoiceEyebrow}</p>
-          <h2>{t.home.studentVoiceTitle}</h2>
-          <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '1rem auto 0' }}>
-            {t.home.studentVoiceDesc}
-          </p>
-        </div>
-
-        <div className="scroll-grid">
-          {studentMessages.map((msg, i) => (
-            <div key={msg.id} className="card reveal is-visible" style={{ "--delay": i + 1, display: 'flex', flexDirection: 'column' } as React.CSSProperties}>
-              <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '1rem' }}>
-                {[...Array(msg.rating)].map((_, starI) => (
-                  <Award key={starI} size={16} color="var(--accent-gold)" />
-                ))}
-              </div>
-              <p style={{ fontStyle: 'italic', color: 'var(--text-primary)', marginBottom: '1.5rem', flex: 1 }}>
-                "{msg.message}"
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: 'auto' }}>
-                <div style={{ 
-                  width: '40px', 
-                  height: '40px', 
-                  borderRadius: '50%', 
-                  background: i % 2 === 0 ? 'var(--accent-blue)' : 'var(--accent-purple)', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center', 
-                  fontWeight: 'bold',
-                  color: 'white',
-                  flexShrink: 0
-                }}>
-                  {msg.name.charAt(0)}
-                </div>
-                <div>
-                  <strong style={{ display: 'block', fontSize: '0.9rem' }}>{msg.name}</strong>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{msg.position}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-          {studentMessages.length === 0 && (
-            <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-secondary)' }}>{t.home.noMessages}</p>
-          )}
-        </div>
-      </section>
 
       <section id="about" className="container section">
         <div className="section-head reveal is-visible">

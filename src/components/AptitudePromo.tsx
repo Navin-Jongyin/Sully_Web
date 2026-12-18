@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { collection, onSnapshot } from 'firebase/firestore';
-import { Star } from 'lucide-react';
+import { ChevronDown, Star } from 'lucide-react';
 import { aptitudeDb } from '../lib/aptitude-firebase';
 import { useTranslation } from '../hooks/useTranslation';
 
@@ -13,6 +13,8 @@ interface HubReview {
 }
 
 const TEST_URL = 'https://sully-test.com/';
+
+const SIDE_BY_SIDE_QUERY = '(min-width: 1100px)';
 
 const TEST_PREVIEWS = [
   { src: '/aptitude/shape.svg', title: 'Shape Scanning' },
@@ -44,6 +46,19 @@ const AptitudePromo: React.FC = () => {
   const [reviews, setReviews] = useState<HubReview[]>([]);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const [hasMoreBelow, setHasMoreBelow] = useState(false);
+
+  const updateHasMoreBelow = useCallback(() => {
+    const list = listRef.current;
+    if (!list) return;
+    setHasMoreBelow(list.scrollTop + list.clientHeight < list.scrollHeight - 4);
+  }, []);
+
+  const scrollDown = () => {
+    const list = listRef.current;
+    if (!list) return;
+    list.scrollBy({ top: list.clientHeight * 0.8, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     if (!aptitudeDb) {
@@ -78,7 +93,15 @@ const AptitudePromo: React.FC = () => {
     const list = listRef.current;
     if (!list) return;
 
+    const sideBySide = window.matchMedia(SIDE_BY_SIDE_QUERY);
+
     const fitFive = () => {
+      if (sideBySide.matches) {
+        // Side-by-side layout: the list fills the hero card's height and scrolls (CSS).
+        list.style.maxHeight = '';
+        list.classList.remove('is-scroll');
+        return;
+      }
       const articles = [...list.querySelectorAll(':scope > article')];
       if (articles.length <= 5) {
         list.style.maxHeight = '';
@@ -93,11 +116,21 @@ const AptitudePromo: React.FC = () => {
       list.classList.add('is-scroll');
     };
 
-    fitFive();
-    const observer = new ResizeObserver(fitFive);
+    const refresh = () => {
+      fitFive();
+      updateHasMoreBelow();
+    };
+
+    refresh();
+    const observer = new ResizeObserver(refresh);
+    observer.observe(list);
     list.querySelectorAll(':scope > article').forEach((article) => observer.observe(article));
-    return () => observer.disconnect();
-  }, [commented]);
+    sideBySide.addEventListener('change', refresh);
+    return () => {
+      observer.disconnect();
+      sideBySide.removeEventListener('change', refresh);
+    };
+  }, [commented, updateHasMoreBelow]);
 
   const average = useMemo(() => {
     if (reviews.length === 0) return 0;
@@ -106,10 +139,14 @@ const AptitudePromo: React.FC = () => {
 
   return (
     <section className="container section aptitude-promo" id="aptitude">
+      <div className="section-head reveal is-visible">
+        <p className="eyebrow">{t.home.aptitudeEyebrow}</p>
+        <h2>{t.home.aptitudeSectionTitle}</h2>
+      </div>
+
       <div className="aptitude-hero">
         <div>
-          <p className="eyebrow">{t.home.aptitudeEyebrow}</p>
-          <h2>{t.home.aptitudeTitle}</h2>
+          <h3>{t.home.aptitudeTitle}</h3>
           <p>{t.home.aptitudeDesc}</p>
           <a className="button button-purple" href={TEST_URL} target="_blank" rel="noopener noreferrer">
             {t.home.aptitudeOpen}
@@ -132,20 +169,28 @@ const AptitudePromo: React.FC = () => {
         </div>
       </div>
 
-      <div className="aptitude-list" ref={listRef}>
-        {error ? (
-          <p className="aptitude-error" role="alert">{error}</p>
-        ) : commented.length === 0 ? (
-          <p className="aptitude-empty">{t.home.aptitudeNoReviews}</p>
-        ) : commented.map((review) => (
-          <article key={review.id}>
-            <div>
-              <strong>{maskName(review.userName)}</strong>
-              <Stars value={review.rating} />
-            </div>
-            {review.comment && <p>{review.comment}</p>}
-          </article>
-        ))}
+      <div className="aptitude-reviews">
+        <div className="aptitude-list" ref={listRef} onScroll={updateHasMoreBelow}>
+          {error ? (
+            <p className="aptitude-error" role="alert">{error}</p>
+          ) : commented.length === 0 ? (
+            <p className="aptitude-empty">{t.home.aptitudeNoReviews}</p>
+          ) : commented.map((review) => (
+            <article key={review.id}>
+              <div>
+                <strong>{maskName(review.userName)}</strong>
+                <Stars value={review.rating} />
+              </div>
+              {review.comment && <p>{review.comment}</p>}
+            </article>
+          ))}
+        </div>
+        {hasMoreBelow && (
+          <button type="button" className="aptitude-more" onClick={scrollDown}>
+            <span>{t.home.aptitudeMoreReviews}</span>
+            <ChevronDown size={16} />
+          </button>
+        )}
       </div>
     </section>
   );

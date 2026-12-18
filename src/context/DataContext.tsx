@@ -47,7 +47,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     onlineVideoCourses: false,
   });
   const loading = !Object.values(loadedFlags).every(Boolean);
-  const homeLoading = !loadedFlags.news || !loadedFlags.trackRecord || !loadedFlags.studentMessages;
+  const homeLoading = !loadedFlags.news || !loadedFlags.trackRecord;
 
   const markLoaded = (key: keyof typeof loadedFlags) => {
     setLoadedFlags((f) => ({ ...f, [key]: true }));

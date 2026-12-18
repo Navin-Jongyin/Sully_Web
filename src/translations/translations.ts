@@ -65,6 +65,7 @@ export interface Translations {
     getInTouchDesc: string;
     addLine: string;
     aptitudeEyebrow: string;
+    aptitudeSectionTitle: string;
     aptitudeTitle: string;
     aptitudeDesc: string;
     aptitudeOpen: string;
@@ -76,6 +77,7 @@ export interface Translations {
     aptitudeUpdate: string;
     aptitudeSignIn: string;
     aptitudeNoReviews: string;
+    aptitudeMoreReviews: string;
     aptitudeReviews: string;
   };
   footer: {
@@ -308,6 +310,7 @@ export const translations: Record<Language, Translations> = {
       getInTouchDesc: 'Have questions about our courses or the admission process? Our experienced instructors are ready to help guide you on the Line Official account.',
       addLine: 'Add Line Official @sully2017',
       aptitudeEyebrow: 'Aptitude practice',
+      aptitudeSectionTitle: 'Airline Aptitude Test',
       aptitudeTitle: 'Practice airline aptitude tests',
       aptitudeDesc: 'Prepare for airline screening with timed practice on Sully Test, then tell other students how it went.',
       aptitudeOpen: 'Open Sully Test',
@@ -319,6 +322,7 @@ export const translations: Record<Language, Translations> = {
       aptitudeUpdate: 'Update review',
       aptitudeSignIn: 'Sign in to leave a rating',
       aptitudeNoReviews: 'No reviews yet. Be the first to rate it.',
+      aptitudeMoreReviews: 'More reviews',
       aptitudeReviews: 'Reviews',
     },
     footer: {
@@ -549,6 +553,7 @@ export const translations: Record<Language, Translations> = {
       getInTouchDesc: 'มีคำถามเรื่องหลักสูตรหรือการสมัครเรียน ทีมงานครู พร้อมให้คำปรึกษาผ่าน Line Official',
       addLine: 'ติดต่อทาง Line @sully2017',
       aptitudeEyebrow: 'ฝึกทดสอบความถนัด',
+      aptitudeSectionTitle: 'แบบทดสอบความถนัดสายการบิน',
       aptitudeTitle: 'ฝึกทำข้อสอบความถนัดสายการบิน',
       aptitudeDesc: 'เตรียมตัวสอบคัดเลือกด้วยแบบทดสอบจับเวลาบน Sully Test แล้วบอกเพื่อนๆ ว่าเป็นอย่างไร',
       aptitudeOpen: 'เปิด Sully Test',
@@ -560,6 +565,7 @@ export const translations: Record<Language, Translations> = {
       aptitudeUpdate: 'อัปเดตรีวิว',
       aptitudeSignIn: 'เข้าสู่ระบบเพื่อให้คะแนน',
       aptitudeNoReviews: 'ยังไม่มีรีวิว เป็นคนแรกที่ให้คะแนน',
+      aptitudeMoreReviews: 'ดูรีวิวเพิ่มเติม',
       aptitudeReviews: 'รีวิว',
     },
     footer: {
